@@ -3,5 +3,8 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "editor.fontSize": 6,
+  "editor.mouseWheelZoom": true,
+  "prettier.arrowParens": "avoid"
 }

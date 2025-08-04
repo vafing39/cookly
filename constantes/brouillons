@@ -1,0 +1,217 @@
+/*   const Photo = React.memo(
+    ({
+      item,
+      index,
+      scrollX,
+    }: {
+      item: RecipeForm;
+      index: number;
+      scrollX: SharedValue<number>;
+    }) => {
+
+      const stylez = useAnimatedStyle(() => {
+        return {
+          transform: [
+            {
+              scale: interpolate(
+                scrollX.value,
+                [index - 1, index, index + 1],
+                [1.8, 1, 1.8]
+              ),
+            },
+            {
+              rotate: `${interpolate(
+                scrollX.value,
+                [index - 1, index, index + 1],
+                [15, 1, -15]
+              )}deg`,
+            },
+          ],
+        };
+      });
+
+      const [liked, setLiked] = useState<any>(false);
+      const value = {
+        recipeId: item.id,
+        userId: item.user_id,
+      };
+
+      const handleLike = useCallback(() => {
+        likeScale.value = withSequence(
+          withSpring(1.2, { damping: 5, stiffness: 150 }),
+          withSpring(1)
+        );
+
+          const pushLike = async () => {
+            const { data, error } = await supabase
+              .from("likes")
+              .insert(value)
+              .single();
+            if (error) console.error("Like pas mis dans la bd", error.message);
+            if (data) setAllLikes((prev: any) => [...prev, data]);
+          };
+
+          const removeLike = async (userId, recipeId) => {
+            const { data, error } = await supabase
+              .from("likes")
+              .delete()
+              .match({userId:userId, recipeId:recipeId});
+            if (error)
+              console.error(
+                "Une erreur est survenue lors de la suppression",
+                error.message
+              );
+            if(data) {
+              setAllLikes(data)
+            }
+          };
+    
+          const verifLike = allLikes?.some((like: any) => {
+            return like.recipeId === item.id && like.userId === item.user_id;
+          });
+
+
+console.log(verifLike)
+        if(verifLike === false) {
+          pushLike()
+        }else{
+          removeLike(item.user_id, item.id)
+        }
+
+        if (!liked) {
+          heartOpacity.value = withTiming(1, { duration: 150 });
+          heartScale.value = withSequence(
+            withSpring(1.1),
+            withTiming(0.5, { duration: 600 }, () => {
+              heartOpacity.value = withTiming(0);
+            })
+          );
+        }
+
+        runOnJS(setLiked)((prev) => !prev);
+      }, [liked]);
+
+      const likeAnimatedStyle = useAnimatedStyle(() => ({
+        transform: [{ scale: likeScale.value }],
+      }));
+
+      const heartAnimatedStyle = useAnimatedStyle(() => ({
+        opacity: heartOpacity.value,
+        transform: [{ scale: heartScale.value }],
+      }));
+
+      return (
+        <Pressable onPress={() => router.push(`/foodScreen?id=${item?.id}`)}>
+          <View
+            style={{
+              width: _imageWidth,
+              height: _imageHeight,
+              overflow: "hidden",
+              borderRadius: 16,
+            }}
+          >
+            <Animated.Image
+              source={{ uri: item.image_uri }}
+              style={[{ flex: 1 }, stylez]}
+            />
+            <View style={styles.recipeCategorie}>
+              <Text style={styles.recipeCategorieTitle}>{item.category}</Text>
+            </View>
+            <View style={styles.button}>
+              <View
+                style={{
+                  flexDirection: "col",
+                  gap: 5,
+                  justifyContent: "space-evenly",
+                }}
+              >
+                <TouchableOpacity
+                  onPress={handleLike}
+                  style={styles.actionIconContainer}
+                >
+                  <Animated.View style={likeAnimatedStyle}>
+                    <Heart
+                      size={30}
+                      color={liked ? Colors.accent : Colors.white}
+                      fill={liked ? Colors.accent : "transparent"}
+                      strokeWidth={2}
+                    />
+                  </Animated.View>
+
+                  <Animated.View
+                    style={[
+                      {
+                        position: "absolute",
+                        top: -200,
+                        left: -150,
+                      },
+                      heartAnimatedStyle,
+                    ]}
+                  >
+                    <Heart
+                      size={100}
+                      color={Colors.accent}
+                      fill={Colors.accent}
+                      strokeWidth={2}
+                    />
+                  </Animated.View>
+
+                  <Text style={styles.text}>
+                    {
+                      allLikes?.filter((val: any) => val.recipeId === item.id)
+                        .length
+                    }
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => openCommentModal(item.id.toString())}
+                  style={styles.actionIconContainer}
+                >
+                  <MessageCircle
+                    size={30}
+                    color={Colors.white}
+                    strokeWidth={2}
+                  />
+                  <Text style={styles.text}>
+                    {
+                      comments?.filter((val: any) => val.recetteId === item.id)
+                        ?.length
+                    }
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.actionIconContainer}>
+                  <Share size={30} color={Colors.white} strokeWidth={2} />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+          <View style={styles.bottomContent}>
+            <Text style={styles.description} numberOfLines={2}>
+              {item.description}
+            </Text>
+
+            {/* Recipe Info
+
+            <View style={styles.recipeInfo}>
+              <Text style={styles.recipeTitle} numberOfLines={1}>
+                {item.title}
+              </Text>
+              <View style={styles.recipeMetrics}>
+                <View
+                  style={[
+                    styles.difficultyBadge,
+                    { backgroundColor: getDifficultyColor(item.difficulty) },
+                  ]}
+                >
+                  <Text style={styles.difficultyText}>
+                    {getDifficultyLabel(item.difficulty)}
+                  </Text>
+                </View>
+                <Text style={styles.durationText}>⏱️ {item.cook_time} min</Text>
+              </View>
+            </View>
+          </View>
+        </Pressable>
+      );
+    }
+  ); */
